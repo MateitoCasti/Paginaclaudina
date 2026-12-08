@@ -5,7 +5,7 @@ window.DATOS = {
   "hero": {
     "titulo": "Tortas hechas a mano para tus días lindos",
     "texto": "Cumpleaños, aniversarios o un domingo con mate. Horneamos cada torta por encargo, con ingredientes frescos y el relleno que más te guste.",
-    "foto": "",
+    "foto": "fotos/mxf1fkkkvaboyz.webp",
     "foto2": "",
     "foto3": ""
   },
