@@ -7,7 +7,7 @@ window.DATOS = {
     "texto": "Cumpleaños, aniversarios o un domingo con mate. Horneamos cada torta por encargo, con ingredientes frescos y el relleno que más te guste.",
     "foto": "fotos/mvzem0z1jabcp3.webp",
     "foto2": "fotos/mxf0yq1xy6q3h1.webp",
-    "foto3": "fotos/mxf0zotlt36hlf.webp"
+    "foto3": ""
   },
   "tortasIntro": {
     "titulo": "Nuestras tortas",
@@ -15,16 +15,16 @@ window.DATOS = {
   },
   "tortas": [
     {
-      "id": "t1",
-      "nombre": "Chocotorta",
-      "desc": "Chocolinas, dulce de leche y queso crema. La que nunca falla.",
-      "precio": "[PRECIO]",
-      "foto": "fotos/mxf108pwf9rdcd.webp"
-    },
-    {
       "id": "t2",
       "nombre": "Rogel",
       "desc": "Capas finitas y crocantes con dulce de leche y merengue italiano.",
+      "precio": "1000000",
+      "foto": ""
+    },
+    {
+      "id": "t1",
+      "nombre": "Chocotorta",
+      "desc": "Chocolinas, dulce de leche y queso crema. La que nunca falla.",
       "precio": "[PRECIO]",
       "foto": ""
     },
