@@ -7,7 +7,7 @@ window.DATOS = {
     "texto": "Cumpleaños, aniversarios o un domingo con mate. Horneamos cada torta por encargo, con ingredientes frescos y el relleno que más te guste.",
     "foto": "fotos/mvzem0z1jabcp3.webp",
     "foto2": "fotos/mxf0yq1xy6q3h1.webp",
-    "foto3": ""
+    "foto3": "fotos/mxf0zotlt36hlf.webp"
   },
   "tortasIntro": {
     "titulo": "Nuestras tortas",
