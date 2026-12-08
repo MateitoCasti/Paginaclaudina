@@ -19,7 +19,7 @@ window.DATOS = {
       "nombre": "Chocotorta",
       "desc": "Chocolinas, dulce de leche y queso crema. La que nunca falla.",
       "precio": "[PRECIO]",
-      "foto": ""
+      "foto": "fotos/mxf108pwf9rdcd.webp"
     },
     {
       "id": "t2",
