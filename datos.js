@@ -1,29 +1,29 @@
 window.DATOS = {
   "nombre": "Claudina Pastelera",
   "marca": "Claudina Pastelera",
-  "eyebrow": "Pastelería casera · Especial para vos",
+  "eyebrow": "Tortas personalizadas para cada celebracion.",
   "hero": {
-    "titulo": "Tortas hechas a mano para tus días lindos",
-    "texto": "Cumpleaños, aniversarios o un domingo con mate. Horneamos cada torta por encargo, con ingredientes frescos y el relleno que más te guste.",
-    "foto": "fotos/mxf1fkkkvaboyz.webp",
-    "foto2": "",
-    "foto3": ""
+    "titulo": "Tortas y candy bar para tus fiestas!!!!",
+    "texto": "Creamos propuestas unicas para que tu evento sea inolvidable,tortas, candy bar, taras dulces y mas.\nGonsulta por disponibilidad y presupuesto.",
+    "foto": "fotos/mxf4hykil9tuz5.webp",
+    "foto2": "fotos/mxf4hyki7007ne.webp",
+    "foto3": "fotos/mxf4hyki01thxb.webp"
   },
   "tortasIntro": {
     "titulo": "Nuestras tortas",
-    "texto": "Todas se hacen por encargo. Los precios son para una torta de 20 cm (rinde unas 12 porciones)."
+    "texto": "Pedidos con antelacion, las tortas tematicas necesitan unos dias de elaboracion debido a que son artesanales.\nPodes elegir sabor de los bizcochos y rellenos.\n\n"
   },
   "tortas": [
     {
       "id": "t2",
-      "nombre": "Rogel",
-      "desc": "Capas finitas y crocantes con dulce de leche y merengue italiano.",
-      "precio": "1000000",
+      "nombre": "Alfajorcitos",
+      "desc": "Alfajor relleno de dulce de leche ",
+      "precio": "15000",
       "foto": ""
     },
     {
       "id": "t1",
-      "nombre": "Chocotorta",
+      "nombre": "alfajor de maicena",
       "desc": "Chocolinas, dulce de leche y queso crema. La que nunca falla.",
       "precio": "[PRECIO]",
       "foto": ""
@@ -55,13 +55,20 @@ window.DATOS = {
       "desc": "Bizcochuelo y relleno a elección, decorada con tu temática.",
       "precio": "[PRECIO]",
       "foto": ""
+    },
+    {
+      "id": "tmxf4c8dt",
+      "nombre": "Nueva torta",
+      "desc": "",
+      "precio": "",
+      "foto": ""
     }
   ],
-  "pasosTitulo": "Cómo pedir",
+  "pasosTitulo": "Pedidos por whatsapp",
   "pasos": [
     {
       "titulo": "Escribinos",
-      "texto": "Mandanos un WhatsApp con la torta que querés, la fecha y para cuántas personas."
+      "texto": "Mandanos un WhatsApp con la foto de la torta que querés, la fecha y para cuántas personas."
     },
     {
       "titulo": "Reservá tu fecha",
@@ -83,5 +90,5 @@ window.DATOS = {
     "instagram": "claudinapastelera",
     "horarios": "[ZONA] · [DÍAS Y HORARIOS]"
   },
-  "pie": "Pastelería casera por encargo · San Martin"
+  "pie": "Todo lo dulce para tu fiesta diseñado exclusivamente para vos."
 };
