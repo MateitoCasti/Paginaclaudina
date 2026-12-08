@@ -1,6 +1,6 @@
 window.DATOS = {
   "nombre": "Claudina Pastelera",
-  "marca": "Claudina",
+  "marca": "Claudina Pastelera",
   "eyebrow": "Pastelería casera · Especial para vos",
   "hero": {
     "titulo": "Tortas hechas a mano para tus días lindos",
