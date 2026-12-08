@@ -1,15 +1,36 @@
 /* Panel admin de Claudina Pastelera (/admin).
-   Pide la contraseña, deja editar todo y al tocar "Guardar y publicar"
-   manda los cambios a /api/guardar, que los sube a GitHub. Cloudflare
-   actualiza la página sola en 1 o 2 minutos. */
+   Pide la contraseña, deja editar todo (textos, fotos, tortas y colores) y al tocar
+   "Guardar y publicar" manda los cambios a /api/guardar, que los sube a GitHub.
+   Cloudflare actualiza la página sola en 1 o 2 minutos. */
 (function(){
   var S = window.Sitio, esc = S.esc, imgSrc = S.imgSrc;
   var root = document.getElementById('root');
-  var KEY = 'Merlina1406.', DRAFT = 'claudina-borrador';
-  var saved = JSON.stringify(window.DATOS || {});
-  var state = JSON.parse(saved);
+  var KEY = 'claudina-sesion', DRAFT = 'claudina-borrador';
+  var state = S.completar(JSON.parse(JSON.stringify(window.DATOS || {})));
+  var saved = JSON.stringify(state);
   var local = {};
   var clave = '', logged = false, dirty = false, saving = false, preview = false, confirmDel = null, msg = '', okMsg = '';
+
+  var COLORES = [
+    ['fondo', 'Fondo', 'El color de fondo de toda la página'],
+    ['tarjetas', 'Tarjetas', 'Franjas claras y cuadros de texto'],
+    ['texto', 'Texto', 'Títulos, textos y la franja oscura'],
+    ['textoSuave', 'Texto suave', 'Descripciones y textos chicos'],
+    ['principal', 'Color principal', 'Botones, logo y precios'],
+    ['suave', 'Color suave', 'Botón de eventos y bordes']
+  ];
+  var PALETAS = [
+    ['Frambuesa (original)', {fondo:'#FBEEF0',tarjetas:'#FFFFFF',texto:'#3A1E19',textoSuave:'#5C3B34',principal:'#A3174E',suave:'#F2C9D2'}],
+    ['Chocolate y crema', {fondo:'#F7F0E6',tarjetas:'#FFFDF8',texto:'#2E1C12',textoSuave:'#5E4636',principal:'#7A4321',suave:'#E9D3B8'}],
+    ['Menta', {fondo:'#EEF6F1',tarjetas:'#FFFFFF',texto:'#1F3A2E',textoSuave:'#46604F',principal:'#2F7A57',suave:'#CDE7D8'}],
+    ['Lavanda', {fondo:'#F3F0FA',tarjetas:'#FFFFFF',texto:'#2B2340',textoSuave:'#544B6B',principal:'#6A4FB3',suave:'#DDD4F2'}],
+    ['Durazno', {fondo:'#FFF3EC',tarjetas:'#FFFFFF',texto:'#3B2419',textoSuave:'#6A4A3A',principal:'#C4532B',suave:'#F8D3C0'}]
+  ];
+  var TEXTOS = [
+    ['Menú de arriba', [['menuTortas','Enlace a tortas'],['menuComoPedir','Enlace a cómo pedir'],['menuEventos','Enlace a eventos'],['menuContacto','Enlace a contacto']]],
+    ['Botones', [['botonPedido','Botón de arriba'],['botonWhatsapp','Botón principal del inicio'],['botonVerTortas','Segundo botón del inicio'],['botonOtroTamano','Botón de la sección tortas'],['botonEventos','Botón de eventos']]],
+    ['Contacto y precios', [['etiquetaWhatsapp','Título del cuadro de WhatsApp'],['abrirChat','Enlace para abrir el chat'],['etiquetaInstagram','Título del cuadro de Instagram'],['etiquetaHorarios','Título del cuadro de horarios'],['signoPrecio','Signo antes del precio']]]
+  ];
 
   function getPath(o,p){return p.split('.').reduce(function(a,k){return a==null?a:a[k];},o);}
   function setPath(o,p,v){var ks=p.split('.'),last=ks.pop();var t=ks.reduce(function(a,k){return a[k];},o);t[last]=v;}
@@ -35,7 +56,7 @@
     api({verificar:true}).then(function(j){
       saving=false;
       if(j._status===200&&j.ok){logged=true;try{sessionStorage.setItem(KEY,clave);}catch(e){}loadDraft();}
-      else if(j._status===401){msg='Contraseña incorrecta.';clave='';}
+      else if(j._status===401){msg='Contraseña incorrecta.';clave='';try{sessionStorage.removeItem(KEY);}catch(e){}}
       else if(j._status===404){msg='Falta configurar el guardado en Cloudflare (no se encontró /api/guardar).';clave='';}
       else if(j.error==='config'){msg='Falta configurar la contraseña en Cloudflare (variable ADMIN_CLAVE).';clave='';}
       else{msg='No se pudo conectar. Probá de nuevo.';clave='';}
@@ -55,6 +76,19 @@
       + '<span class="btn btn-soft btn-sm file-btn">'+(has?'Cambiar foto':'Subir foto')+'<input type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" data-photo="'+path+'" aria-label="'+esc(label)+'"></span>'
       + (has?'<button type="button" class="btn btn-line btn-sm" data-act="clear" data-path="'+path+'">Quitar</button>':'')+'</div></div></div>';
   }
+  function colorField(k,label,ayuda){
+    var v = state.colores[k];
+    return '<label class="color-f"><input type="color" data-path="colores.'+k+'" value="'+esc(v)+'" aria-label="'+esc(label)+'">'
+      + '<span class="lbl"><b>'+esc(label)+'</b><small>'+esc(ayuda)+'</small><code data-code="'+k+'">'+esc(String(v).toUpperCase())+'</code></span></label>';
+  }
+  function avisoContraste(){
+    var c = state.colores, av = [];
+    if(S.contraste(c.texto,c.fondo) < 4.5) av.push('El texto se lee poco sobre el fondo. Elegí un texto más oscuro o un fondo más claro.');
+    if(S.contraste(c.texto,c.tarjetas) < 4.5) av.push('El texto se lee poco sobre las tarjetas.');
+    if(S.contraste(c.textoSuave,c.fondo) < 3) av.push('El texto suave casi no se ve sobre el fondo.');
+    if(Math.max(S.contraste(c.principal,'#FFFFFF'),S.contraste(c.principal,'#111111')) < 4.5) av.push('Las letras de los botones se leen poco con ese color principal.');
+    return av.join(' ');
+  }
   function statusText(){return saving?'Publicando…':dirty?'Cambios sin publicar':'Todo publicado';}
   function bar(){
     return '<div class="abar"><div class="wrap"><div class="abar-title"><b>Panel admin</b>'
@@ -72,6 +106,20 @@
 
     h += '<div class="panel"><h2>General</h2><div class="fgrid">'+field('Nombre del sitio (pestaña del navegador)','nombre')+field('Logo (texto)','marca')+'</div>'
       + field('Frase chica arriba del título','eyebrow')+field('Texto del pie de página','pie')+'</div>';
+
+    /* Colores */
+    h += '<div class="panel"><h2>Colores <button type="button" class="btn btn-line btn-sm" data-act="colores-orig">Volver a los originales</button></h2>'
+      + '<p class="hint">Tocá un cuadrado de color para cambiarlo. Este panel cambia de color al instante para que veas cómo queda; con "Vista previa" ves la página entera.</p>'
+      + '<div class="presets">';
+    PALETAS.forEach(function(p,i){
+      var c=p[1];
+      h += '<button type="button" class="preset" data-act="paleta" data-i="'+i+'"><i><span style="background:'+c.fondo+'"></span><span style="background:'+c.suave+'"></span><span style="background:'+c.principal+'"></span><span style="background:'+c.texto+'"></span></i>'+esc(p[0])+'</button>';
+    });
+    h += '</div><div class="colors">';
+    COLORES.forEach(function(c){ h += colorField(c[0],c[1],c[2]); });
+    var av = avisoContraste();
+    h += '</div><p class="note" data-aviso'+(av?'':' hidden')+'>'+esc(av)+'</p></div>';
+
     h += '<div class="panel"><h2>Inicio</h2>'+field('Título principal','hero.titulo')+field('Texto','hero.texto',true)
       + '<div class="fgrid">'+photo('Foto principal (grande)','hero.foto')+photo('Foto chica 1','hero.foto2')+photo('Foto chica 2','hero.foto3')+'</div></div>';
 
@@ -96,12 +144,23 @@
     h += '<div class="panel"><h2>Eventos</h2>'+field('Título','eventos.titulo')+field('Texto','eventos.texto',true)+photo('Foto de eventos','eventos.foto')+'</div>';
     h += '<div class="panel"><h2>Contacto</h2><div class="fgrid">'+field('Título de la sección','contacto.titulo')+field('WhatsApp (ej: 11 2345-6789)','contacto.whatsapp')+field('Usuario de Instagram (sin @)','contacto.instagram')+'</div>'
       + field('Retiro y horarios','contacto.horarios')+'</div>';
+
+    /* Textos de menú y botones */
+    h += '<div class="panel"><h2>Textos de botones y menú</h2><p class="hint">Los textos chicos de la página que no están en las secciones de arriba.</p>';
+    TEXTOS.forEach(function(g){
+      h += '<h3 style="margin:6px 0 0;font-size:15px">'+esc(g[0])+'</h3><div class="fgrid">';
+      g[1].forEach(function(f){ h += field(f[1],'textos.'+f[0]); });
+      h += '</div>';
+    });
+    h += '</div>';
+
     h += '</div>';
     return h;
   }
 
   function render(){
     var y=window.scrollY;
+    S.aplicarColores(state);
     root.innerHTML = logged ? renderPanel() : renderLogin();
     if(logged) window.scrollTo(0,y);
     else { var c=document.getElementById('clave'); if(c&&!saving) c.focus(); }
@@ -115,7 +174,7 @@
   function changed(full){dirty=true;msg='';okMsg='';stash();if(full)render();else refreshBar();}
   function loadDraft(){
     try{var d=localStorage.getItem(DRAFT);
-      if(d&&d!==saved){state=JSON.parse(d);dirty=true;okMsg='';msg='Recuperamos cambios que todavía no publicaste.';}
+      if(d&&d!==saved){state=S.completar(JSON.parse(d));dirty=true;okMsg='';msg='Recuperamos cambios que todavía no publicaste.';}
       else localStorage.removeItem(DRAFT);
     }catch(e){}
   }
@@ -191,6 +250,11 @@
     var p=e.target.getAttribute('data-path'); if(!p) return;
     setPath(state,p,e.target.value);
     if(/^tortas\.\d+\.nombre$/.test(p)){var card=e.target.closest('.cake-ed');var st=card&&card.querySelector('.cake-ed-top strong');if(st)st.textContent=e.target.value||'Torta sin nombre';}
+    if(p.indexOf('colores.')===0){
+      S.aplicarColores(state);
+      var code=root.querySelector('[data-code="'+p.slice(8)+'"]'); if(code) code.textContent=String(e.target.value).toUpperCase();
+      var av=root.querySelector('[data-aviso]'), t=avisoContraste(); if(av){av.textContent=t;av.hidden=!t;}
+    }
     changed(false);
   });
   root.addEventListener('change',function(e){
@@ -205,6 +269,8 @@
     if(a==='save') return save();
     if(a==='preview'){preview=!preview;render();window.scrollTo(0,0);return;}
     if(a==='logout'){logged=false;clave='';msg='';try{sessionStorage.removeItem(KEY);}catch(x){}render();return;}
+    if(a==='paleta'){state.colores=JSON.parse(JSON.stringify(PALETAS[i][1]));return changed(true);}
+    if(a==='colores-orig'){state.colores=JSON.parse(JSON.stringify(S.DEFAULTS.colores));return changed(true);}
     if(a==='add'){T.push({id:'t'+Date.now().toString(36),nombre:'Nueva torta',desc:'',precio:'',foto:''});changed(true);
       var eds=root.querySelectorAll('.cake-ed');if(eds.length)eds[eds.length-1].scrollIntoView({block:'center'});return;}
     if(a==='up'&&i>0){T.splice(i-1,0,T.splice(i,1)[0]);return changed(true);}
@@ -217,5 +283,7 @@
   window.addEventListener('beforeunload',function(e){if(dirty&&logged){e.preventDefault();e.returnValue='';}});
 
   /* Si ya entró en esta pestaña, no vuelve a pedir la contraseña */
-  try{var c=sessionStorage.getItem(KEY);if(c){login(c);}else render();}catch(e){render();}
+  try{
+    var c=sessionStorage.getItem(KEY); if(c){login(c);}else render();
+  }catch(e){render();}
 })();
