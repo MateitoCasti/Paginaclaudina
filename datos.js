@@ -23,17 +23,17 @@ window.DATOS = {
     },
     {
       "id": "t1",
-      "nombre": "alfajor de maicena",
+      "nombre": "Kilan pie",
       "desc": "Chocolinas, dulce de leche y queso crema. La que nunca falla.",
       "precio": "[PRECIO]",
-      "foto": ""
+      "foto": "fotos/mxhsu3y8cnqfma.webp"
     },
     {
       "id": "t3",
       "nombre": "Lemon pie",
       "desc": "Masa sablée, crema de limón y merengue tostado.",
       "precio": "[PRECIO]",
-      "foto": ""
+      "foto": "fotos/mxhsu3y88p1c1r.webp"
     },
     {
       "id": "t4",
@@ -47,7 +47,7 @@ window.DATOS = {
       "nombre": "Cheesecake de frutos rojos",
       "desc": "Base de galletitas, crema de queso y coulis de frutos rojos.",
       "precio": "[PRECIO]",
-      "foto": ""
+      "foto": "fotos/mxhsu3y94i53re.webp"
     },
     {
       "id": "t6",
@@ -90,5 +90,29 @@ window.DATOS = {
     "instagram": "claudinapastelera",
     "horarios": "[ZONA] · [DÍAS Y HORARIOS]"
   },
-  "pie": "Todo lo dulce para tu fiesta diseñado exclusivamente para vos."
+  "pie": "Todo lo dulce para tu fiesta diseñado exclusivamente para vos.",
+  "colores": {
+    "fondo": "#FBEEF0",
+    "tarjetas": "#FFFFFF",
+    "texto": "#3A1E19",
+    "textoSuave": "#5C3B34",
+    "principal": "#A3174E",
+    "suave": "#F2C9D2"
+  },
+  "textos": {
+    "menuTortas": "Tortas",
+    "menuComoPedir": "Cómo pedir",
+    "menuEventos": "Eventos",
+    "menuContacto": "Contacto",
+    "botonPedido": "Hacé tu pedido",
+    "botonWhatsapp": "Pedí por WhatsApp",
+    "botonVerTortas": "Ver tortas",
+    "botonOtroTamano": "Consultar otro tamaño",
+    "botonEventos": "Contanos tu idea",
+    "etiquetaWhatsapp": "WhatsApp",
+    "abrirChat": "Abrir chat",
+    "etiquetaInstagram": "Instagram",
+    "etiquetaHorarios": "Retiro y horarios",
+    "signoPrecio": "$"
+  }
 };
