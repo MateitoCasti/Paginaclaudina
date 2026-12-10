@@ -94,7 +94,7 @@ window.DATOS = {
   "colores": {
     "fondo": "#FBEEF0",
     "tarjetas": "#FFFFFF",
-    "texto": "#3A1E19",
+    "texto": "#ffbdbd",
     "textoSuave": "#5C3B34",
     "principal": "#A3174E",
     "suave": "#F2C9D2"
