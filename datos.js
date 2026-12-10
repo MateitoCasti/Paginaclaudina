@@ -22,6 +22,13 @@ window.DATOS = {
       "foto": ""
     },
     {
+      "id": "t4",
+      "nombre": "Red velvet",
+      "desc": "Bizcochuelo rojo aterciopelado con frosting de queso crema.",
+      "precio": "[PRECIO]",
+      "foto": ""
+    },
+    {
       "id": "t1",
       "nombre": "Kilan pie",
       "desc": "Chocolinas, dulce de leche y queso crema. La que nunca falla.",
@@ -36,13 +43,6 @@ window.DATOS = {
       "foto": "fotos/mxhsu3y88p1c1r.webp"
     },
     {
-      "id": "t4",
-      "nombre": "Red velvet",
-      "desc": "Bizcochuelo rojo aterciopelado con frosting de queso crema.",
-      "precio": "[PRECIO]",
-      "foto": ""
-    },
-    {
       "id": "t5",
       "nombre": "Cheesecake de frutos rojos",
       "desc": "Base de galletitas, crema de queso y coulis de frutos rojos.",
@@ -50,25 +50,25 @@ window.DATOS = {
       "foto": "fotos/mxhsu3y94i53re.webp"
     },
     {
-      "id": "t6",
-      "nombre": "Torta de cumpleaños",
-      "desc": "Bizcochuelo y relleno a elección, decorada con tu temática.",
-      "precio": "[PRECIO]",
-      "foto": ""
-    },
-    {
       "id": "tmxf4c8dt",
       "nombre": "Nueva torta",
       "desc": "",
       "precio": "",
       "foto": ""
+    },
+    {
+      "id": "t6",
+      "nombre": "Torta de cumpleaños",
+      "desc": "Bizcochuelo y relleno a elección, decorada con tu temática.",
+      "precio": "[PRECIO]",
+      "foto": "fotos/mxhtcchj9e2t2n.webp"
     }
   ],
-  "pasosTitulo": "Pedidos por whatsapp",
+  "pasosTitulo": "Enviar un mensaje por WhatsApp ",
   "pasos": [
     {
-      "titulo": "Escribinos",
-      "texto": "Mandanos un WhatsApp con la foto de la torta que querés, la fecha y para cuántas personas."
+      "titulo": "Enviar foto de referencia, cantidad de invitados y fecha del evento.",
+      "texto": ""
     },
     {
       "titulo": "Reservá tu fecha",
